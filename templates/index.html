@@ -145,6 +145,23 @@
                 {% endif %}
             {% endif %}
 
+            {% if role == 'admin' %}
+            <!-- BACKUP -->
+            <div class="admin-form">
+                {% if message %}
+                <p style="color: var(--text-light); font-size: 14px; background: #0a1320; padding: 10px; border-radius: 8px; border: 1px solid var(--primary); text-align: center; margin-top: 0;">{{ message }}</p>
+                {% endif %}
+                <a href="/backup" class="btn-main" style="display: block; text-align: center; text-decoration: none; box-sizing: border-box;">⬇️ Baixar backup</a>
+                <form action="/restore" method="POST" enctype="multipart/form-data" style="margin: 0;">
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label>Restaurar a partir de um backup (.json)</label>
+                        <input type="file" name="backup_file" accept=".json,application/json" required>
+                    </div>
+                    <button type="submit" class="btn-secondary" onclick="return confirm('Adicionar as reservas deste backup?')">⬆️ Restaurar backup</button>
+                </form>
+            </div>
+            {% endif %}
+
             <!-- LISTA DE TAREFAS AGRUPADA POR MÊS -->
             <div class="task-list">
                 {% for month, tasks_in_month in grouped_tasks.items() %}
